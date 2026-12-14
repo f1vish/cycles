@@ -1,6 +1,6 @@
 const minNumber = 1;
 const maxNumber = 100;
-let totalSum = 0;
+let totalSum;
 
 for (let i = minNumber; i <= maxNumber; i++) {
   totalSum += i;
