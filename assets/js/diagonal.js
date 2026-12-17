@@ -1,6 +1,10 @@
 const borderSymbol = "*";
 const emptySymbol = " ";
-const rawSizeDiagonal = prompt("Введіть розмір сторони квадрата:");
+const minSize = 2;
+const maxSize = 50;
+const rawSizeDiagonal = prompt(
+  `Введіть розмір сторони квадрата (від ${minSize} до ${maxSize}):`,
+);
 
 if (rawSizeDiagonal === null || rawSizeDiagonal.trim() === "") {
   console.log("Дані не введені");
@@ -10,11 +14,11 @@ if (rawSizeDiagonal === null || rawSizeDiagonal.trim() === "") {
   if (
     Number.isNaN(squareSize) ||
     !Number.isInteger(squareSize) ||
-    squareSize < 2
+    squareSize < minSize ||
+    squareSize > maxSize
   ) {
-    console.log("Введіть ціле число не менше 2.");
+    console.log(`Введіть ціле число від ${minSize} до ${maxSize}.`);
   } else {
-    let squareOutput = "";
     const lastIndex = squareSize - 1;
 
     for (let row = 0; row < squareSize; row++) {

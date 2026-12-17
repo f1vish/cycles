@@ -1,6 +1,10 @@
 const borderSymbolReverse = "*";
 const emptySymbolReverse = " ";
-const rawSizeDiagonalReverse = prompt("Введіть розмір сторони квадрата:");
+const minSizeReverse = 2;
+const maxSizeReverse = 50;
+const rawSizeDiagonalReverse = prompt(
+  `Введіть розмір сторони квадрата (від ${minSizeReverse} до ${maxSizeReverse}):`,
+);
 
 if (rawSizeDiagonalReverse === null || rawSizeDiagonalReverse.trim() === "") {
   console.log("Дані не введені");
@@ -10,9 +14,10 @@ if (rawSizeDiagonalReverse === null || rawSizeDiagonalReverse.trim() === "") {
   if (
     Number.isNaN(squareSize) ||
     !Number.isInteger(squareSize) ||
-    squareSize < 2
+    squareSize < minSizeReverse ||
+    squareSize > maxSizeReverse
   ) {
-    console.log("Введіть ціле число не менше 2.");
+    console.log(`Число занадто велике або некоректне`);
   } else {
     const lastIndex = squareSize - 1;
 
@@ -24,9 +29,9 @@ if (rawSizeDiagonalReverse === null || rawSizeDiagonalReverse.trim() === "") {
         const isReverseDiagonal = row + col === lastIndex;
 
         if (isBorder || isReverseDiagonal) {
-          line += borderSymbol;
+          line += borderSymbolReverse;
         } else {
-          line += emptySymbol;
+          line += emptySymbolReverse;
         }
       }
       console.log(line);

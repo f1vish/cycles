@@ -1,5 +1,9 @@
 const symbol = "*";
-const rawSize = prompt("Введіть висоту трикутника:");
+const minSizeTriangel = 1;
+const maxSizeTriangel = 50;
+const rawSize = prompt(
+  `Введіть висоту трикутника (від ${minSizeTriangel} до ${maxSizeTriangel}):`,
+);
 
 if (rawSize === null || rawSize.trim() === "") {
   console.log("Дані не введені");
@@ -9,12 +13,11 @@ if (rawSize === null || rawSize.trim() === "") {
   if (
     Number.isNaN(triangleHeight) ||
     !Number.isInteger(triangleHeight) ||
-    triangleHeight <= 0
+    triangleHeight < minSizeTriangel ||
+    triangleHeight > maxSizeTriangel
   ) {
-    console.log("Введіть коректне ціле число яке більше 0");
+    console.log(`Число занадто велике або некоректне`);
   } else {
-    let triangleOutput = "";
-
     for (let row = 1; row <= triangleHeight; row++) {
       let line = "";
       for (let col = 1; col <= row; col++) {
